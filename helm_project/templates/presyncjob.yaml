@@ -17,5 +17,5 @@ spec:
             - -c
             - |
               echo "Checking website connectivity..."
-              ping -c 4 google.com
+              ping -c 4 pedhasir.com
               echo "Website ping completed successfully!"
