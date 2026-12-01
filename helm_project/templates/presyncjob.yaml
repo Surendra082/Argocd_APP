@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: pre-sync-ping
+  name: website-ping
   annotations:
     argocd.argoproj.io/hook: PreSync
 spec:
@@ -16,6 +16,11 @@ spec:
             - sh
             - -c
             - |
-              echo "Checking website connectivity..."
-              ping -c 4 pedhasir.com
-              echo "Website ping completed successfully!"
+              echo "Pinging website..."
+              if ping -c 4 surijoshkamal.com; then
+                echo "Ping successful!"
+                exit 0
+              else
+                echo "Ping failed!"
+                exit 1
+              fi
